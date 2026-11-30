@@ -1,0 +1,83 @@
+:root {
+    --loto-surface: #141f27;
+    --loto-line: #3c515b;
+    --loto-text: #eff7f8;
+    --loto-muted: #bac9cf;
+    --loto-accent: #54d9e9;
+}
+
+#loto-nav {
+    position: fixed;
+    z-index: 10;
+    left: 50%;
+    bottom: calc(52px + env(safe-area-inset-bottom));
+    transform: translateX(-50%);
+    width: max-content;
+    max-width: calc(100% - 24px);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-wrap: wrap;
+    gap: 8px;
+    padding: 6px 8px 6px 14px;
+    border: 1px solid var(--loto-line);
+    border-radius: 14px;
+    background: var(--loto-surface);
+    color: var(--loto-text);
+    font-size: 13px;
+}
+
+#loto-nav button, #loto-guide button {
+    min-height: 44px;
+    padding: 0 14px;
+    border: 1px solid var(--loto-line);
+    border-radius: 9px;
+    background: transparent;
+    color: var(--loto-text);
+    cursor: pointer;
+    font: 600 14px Inter, system-ui, sans-serif;
+}
+
+#loto-nav button:hover, #loto-guide button:hover { filter: brightness(1.15); }
+#loto-nav button:focus-visible, #loto-guide button:focus-visible,
+#checklist-panel button:focus-visible { outline: 2px solid var(--loto-accent); outline-offset: 2px; }
+#loto-nav button:disabled { color: var(--loto-muted); cursor: default; }
+#loto-step:not(:disabled), #loto-guide button {
+    background: var(--loto-accent);
+    color: #09242b;
+    border-color: transparent;
+}
+
+#loto-guide {
+    margin: auto;
+    width: min(440px, calc(100% - 28px));
+    max-height: calc(100dvh - 28px);
+    padding: clamp(20px, 5vw, 30px);
+    border: 1px solid var(--loto-line);
+    border-radius: 18px;
+    background: var(--loto-surface);
+    color: var(--loto-text);
+}
+#loto-guide::backdrop { background: #071218b8; }
+#loto-guide img { display: block; width: 110px; height: auto; margin-bottom: 16px; }
+#loto-guide h1 { font-size: 25px; }
+#loto-guide p { margin-top: 4px; color: var(--loto-muted); }
+#loto-guide ul { display: grid; gap: 10px; padding-left: 22px; margin: 22px 0; line-height: 1.55; }
+#loto-guide button { width: 100%; }
+
+#checklist-panel .checklist-item {
+    width: 100%;
+    background: transparent;
+    border: 0;
+    border-bottom: 1px solid #2c2c2e;
+    text-align: left;
+    font: inherit;
+}
+#checklist-panel .checklist-item:last-child { border-bottom: 0; }
+
+@media (max-width: 600px) {
+    #loto-nav { padding: 6px 8px; }
+    #loto-progress { flex-basis: 100%; text-align: center; }
+    #checklist-panel { width: min(100%, 380px); height: 100dvh; }
+    #checklist-panel .close-btn { width: 44px; height: 44px; }
+}

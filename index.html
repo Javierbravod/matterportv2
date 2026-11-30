@@ -1,14 +1,14 @@
 <!DOCTYPE html>
-<html>
+<html lang="es">
 
 <head>
     <meta charset="utf-8">
     <meta name="viewport"
-        content="width=device-width, user-scalable=no, minimum-scale=1.0, maximum-scale=1.0, shrink-to-fit=no">
+        content="width=device-width, initial-scale=1, viewport-fit=cover">
     <meta name="mobile-web-app-capable" content="yes">
     <meta name="apple-mobile-web-app-capable" content="yes" />
     <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
-    <title>BIM+NP</title>
+    <title>Bloqueo LOTO · Sala Eléctrica</title>
     <!-- Import Map: Three.js + GLTFLoader como ES Modules -->
     <script type="importmap">
     {
@@ -655,139 +655,6 @@
 
 
 
-        /* ── WELCOME MODAL ── */
-        #welcome-modal-overlay {
-            position: fixed;
-            top: 0;
-            left: 0;
-            width: 100vw;
-            height: 100vh;
-            background: rgba(0, 0, 0, 0.5);
-            backdrop-filter: blur(4px);
-            z-index: 100000;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            opacity: 1;
-            transition: opacity 0.4s ease;
-        }
-
-        #welcome-modal {
-            background: linear-gradient(145deg, rgba(30, 41, 59, 0.85), rgba(15, 23, 42, 0.95));
-            border: 1px solid rgba(6, 182, 212, 0.3);
-            box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.8), 0 0 30px rgba(6, 182, 212, 0.15);
-            border-radius: 12px;
-            padding: 24px 30px 32px 30px;
-            max-width: 480px;
-            width: 90%;
-            text-align: center;
-            color: white;
-            transform: translateY(0) scale(1);
-            transition: transform 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
-        }
-
-        #welcome-modal-overlay.welcome-hidden {
-            opacity: 0 !important;
-            pointer-events: none;
-        }
-
-        #welcome-modal-overlay.welcome-hidden #welcome-modal {
-            transform: translateY(20px) scale(0.95);
-        }
-
-        .welcome-title {
-            font-size: 26px;
-            font-weight: 800;
-            margin-bottom: 8px;
-            line-height: 1.2;
-            letter-spacing: -0.5px;
-            color: #ffffff;
-        }
-
-        .welcome-subtitle {
-            font-size: 16px;
-            font-weight: 500;
-            color: #e2e8f0;
-            margin-bottom: 24px;
-        }
-
-        .welcome-text {
-            font-size: 14px;
-            color: #cbd5e1;
-            line-height: 1.5;
-            margin-bottom: 15px;
-        }
-
-        .welcome-btn {
-            margin-top: 25px;
-            background: transparent;
-            border: 2px solid #06b6d4;
-            color: #06b6d4;
-            padding: 10px 28px;
-            font-size: 14px;
-            font-weight: 700;
-            border-radius: 6px;
-            cursor: pointer;
-            transition: all 0.2s ease;
-            letter-spacing: 0.5px;
-        }
-
-        .welcome-btn:hover {
-            background: rgba(6, 182, 212, 0.15);
-            box-shadow: 0 0 15px rgba(6, 182, 212, 0.4);
-        }
-
-        /* ── LOGO BIM+NP EN WELCOME MODAL ── */
-        .welcome-brand {
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            gap: 10px;
-            margin-bottom: 22px;
-        }
-
-        .welcome-brand-logo {
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            width: 40px;
-            height: 40px;
-            background: linear-gradient(135deg, #0ea5e9, #06b6d4);
-            border-radius: 10px;
-            box-shadow: 0 0 16px rgba(6, 182, 212, 0.5);
-            flex-shrink: 0;
-        }
-
-        .welcome-brand-logo svg {
-            width: 22px;
-            height: 22px;
-        }
-
-        .welcome-brand-text {
-            display: flex;
-            flex-direction: column;
-            align-items: flex-start;
-            line-height: 1.1;
-        }
-
-        .welcome-brand-name {
-            font-size: 22px;
-            font-weight: 800;
-            letter-spacing: 1px;
-            background: linear-gradient(90deg, #38bdf8, #06b6d4, #67e8f9);
-            -webkit-background-clip: text;
-            -webkit-text-fill-color: transparent;
-            background-clip: text;
-        }
-
-        .welcome-brand-tagline {
-            font-size: 10px;
-            font-weight: 500;
-            color: #64748b;
-            letter-spacing: 2px;
-            text-transform: uppercase;
-        }
-
         /* ── SELECTOR DE ESPACIOS PREMIUM ── */
         #space-selector-panel {
             position: fixed;
@@ -877,29 +744,33 @@
         }
 
     </style>
+    <link rel="stylesheet" href="/loto-guide.css">
 </head>
 
 <body>
-    <!-- WELCOME MODAL -->
-    <div id="welcome-modal-overlay">
-        <div id="welcome-modal">
-
-            <!-- LOGO MINVERSO -->
-            <img src="./bundle/images/Minverso.png" alt="Logo Minverso"
-                style="max-width: 400px; max-height: 180px; margin: -15px auto 5px auto; display: block; filter: brightness(0) saturate(100%) invert(63%) sepia(87%) saturate(1450%) hue-rotate(152deg) brightness(90%) contrast(92%) drop-shadow(0 0 8px rgba(6, 182, 212, 0.6)); object-fit: contain;">
-            <div class="welcome-title">BIENVENIDO AL CURSO<br>DE BLOQUEO LOTO</div>
-            <div class="welcome-subtitle">Aislamiento Seguro de Energía</div>
-            <div class="welcome-text">En esta simulación aprenderás a desenergizar y bloquear equipos de forma segura
-                para evitar accidentes durante el mantenimiento.</div>
-            <div class="welcome-text" style="margin-bottom:0;">Este módulo se divide en 5 pasos operativos.</div>
-            <button class="welcome-btn" onclick="closeWelcomeModal()">[ CONTINUAR > ]</button>
-        </div>
-    </div>
+    <dialog id="loto-guide" aria-labelledby="loto-guide-title">
+        <form method="dialog">
+            <img src="./bundle/images/Minverso.png" alt="Minverso" width="110">
+            <h1 id="loto-guide-title">Bloqueo LOTO</h1>
+            <p>Sala Eléctrica · Recorrido de capacitación</p>
+            <ul>
+                <li>Arrastra para mirar a tu alrededor y selecciona un círculo del suelo para moverte.</li>
+                <li>Abre el marcador numerado o usa <strong>Abrir paso</strong> para volver al punto del recorrido.</li>
+                <li>El panel muestra las actividades del paso y cuándo puedes continuar.</li>
+            </ul>
+            <button type="submit" autofocus>Volver al recorrido</button>
+        </form>
+    </dialog>
+    <nav id="loto-nav" aria-label="Ayuda y avance del recorrido">
+        <span id="loto-progress" role="status">Preparando recorrido…</span>
+        <button type="button" id="loto-step" disabled>Abrir paso</button>
+        <button type="button" id="loto-help" aria-haspopup="dialog">Ayuda</button>
+    </nav>
     <!-- SIDEBAR PANEL -->
-    <div id="checklist-panel">
+    <aside id="checklist-panel" aria-labelledby="panel-title-text">
         <div class="panel-header">
             <span class="panel-header-label" id="panel-header-label">Paso 1</span>
-            <button class="close-btn" onclick="closeChecklist()">✕</button>
+            <button type="button" class="close-btn" aria-label="Cerrar panel del paso" onclick="closeChecklist()">✕</button>
         </div>
         <div class="panel-step-block">
             <div class="panel-step-title">
@@ -915,7 +786,7 @@
                 <div class="progress-bar-fill" id="progress-bar" style="width:0%"></div>
             </div>
         </div>
-    </div>
+    </aside>
 
 
     <!-- BOTONES TOGGLE DE MODELOS -->
@@ -946,7 +817,7 @@
     </div>
 
 
-    <iframe id="showcase" width="100%" height="100%"
+    <iframe id="showcase" title="Recorrido 3D de Sala Eléctrica" width="100%" height="100%"
         src="./bundle/showcase.html?m=hXEV8zd9GFy&play=1&qs=1&log=0&applicationKey=myhcpcdgdh7907ggei7s5f4md"
         frameborder="0" allowfullscreen allow="vr; xr-spatial-tracking"
         style="position:fixed;top:0;left:0;width:100%;height:100%;z-index:1"></iframe>
@@ -956,6 +827,35 @@
         let sdk;
         let mpSdk = null;         // alias semántico expuesto tras connect()
         let handleLotoInit;
+        let guideReady = false;
+        let trainingFinished = false;
+        const guide = document.getElementById('loto-guide');
+        const guideHelp = document.getElementById('loto-help');
+        const guideStep = document.getElementById('loto-step');
+        const guideProgress = document.getElementById('loto-progress');
+
+        guideHelp.onclick = () => guide.showModal();
+        guide.addEventListener('close', () => guideHelp.focus({ preventScroll: true }));
+        guideStep.onclick = () => {
+            if (!guideReady || isAdvancing) return;
+            if (trainingFinished) {
+                showAllDone(false);
+                document.getElementById('checklist-panel').classList.add('visible');
+                return;
+            }
+            isAdvancing = true;
+            guideStep.disabled = true;
+            navigateToStep(currentStepIndex);
+        };
+
+        function updateGuide() {
+            if (!guideReady) return;
+            const completed = checklistSteps.filter(step => checkState[step.id].every(Boolean)).length;
+            guideProgress.textContent = `${completed} de ${checklistSteps.length} pasos completos`;
+            guideStep.textContent = trainingFinished ? 'Ver resumen' : `Abrir paso ${checklistSteps[currentStepIndex].id}`;
+            guideStep.disabled = isAdvancing;
+        }
+
 
         // ── FUNCIÓN PARA CAMBIAR DE ESPACIO DE MATTERPORT ──
         function switchSpace(modelId) {
@@ -1473,7 +1373,9 @@
 
             renderItems(step);
             updateProgress(step);
-            document.getElementById('checklist-panel').classList.add('visible');
+            const panel = document.getElementById('checklist-panel');
+            panel.classList.add('visible');
+            panel.querySelector('.close-btn').focus({ preventScroll: true });
 
             // ── VISIBILIDAD DE MODELOS POR PASO ──
             setStepModels(index);
@@ -1482,6 +1384,7 @@
             updateTagVisibilities(index);
 
             isAdvancing = false;  // liberar bloqueo una vez que el UI está listo
+            updateGuide();
         }
 
         /**
@@ -1601,15 +1504,22 @@
 
             step.items.forEach((item, idx) => {
                 const checked = checkState[step.id][idx];
-                const div = document.createElement('div');
+                const div = document.createElement('button');
+                div.type = 'button';
+                div.dataset.itemIndex = idx;
+                div.setAttribute('aria-pressed', String(checked));
                 div.className = 'checklist-item' + (checked ? ' checked' : '');
                 div.innerHTML = `
-                    <div class="check-box">
+                    <span class="check-box" aria-hidden="true">
                         <span class="check-icon">✓</span>
-                    </div>
-                    <div class="item-text">${item.text}</div>
+                    </span>
+                    <span class="item-text">${item.text}</span>
                 `;
-                div.onclick = () => toggleItem(step.id, idx);
+                div.onclick = () => {
+                    const restoreFocus = document.activeElement === div;
+                    toggleItem(step.id, idx);
+                    if (restoreFocus) container.querySelector(`[data-item-index="${idx}"]`)?.focus({ preventScroll: true });
+                };
                 container.appendChild(div);
             });
 
@@ -1732,18 +1642,24 @@
             const pct = total > 0 ? Math.round((done / total) * 100) : 0;
             document.getElementById('progress-label').textContent = `${done} / ${total} completados`;
             document.getElementById('progress-bar').style.width = pct + '%';
+            updateGuide();
         }
 
 
 
         function closeChecklist() {
-            document.getElementById('checklist-panel').classList.remove('visible');
+            const panel = document.getElementById('checklist-panel');
+            const restoreFocus = panel.contains(document.activeElement);
+            panel.classList.remove('visible');
+            if (restoreFocus) (guideStep.disabled ? guideHelp : guideStep).focus({ preventScroll: true });
         }
 
         /** Pantalla de cierre cuando se completan todos los pasos */
-        function showAllDone() {
+        function showAllDone(playAudio = true) {
+            trainingFinished = true;
+            updateGuide();
             // Reproducir audio de felicitaciones al completar todo el checklist
-            playChecklistAudio('bundle/Felicitaciones.mp3');
+            if (playAudio) playChecklistAudio('bundle/Felicitaciones.mp3');
 
             const container = document.getElementById('checklist-items-container');
             container.innerHTML = `
@@ -1783,6 +1699,7 @@
             // 3. Resetear variables de control de avance
             currentStepIndex = 0;
             maxUnlockedStepIndex = 0;
+            trainingFinished = false;
             isAdvancing = false;
 
             // 4. Detener animaciones específicas de modelos
@@ -1837,6 +1754,7 @@
                 mpSdk = sdk;   // exponer alias semántico para uso en renderCurrentStep()
             } catch (e) {
                 console.error('Error de conexión SDK de Matterport:', e);
+                guideProgress.textContent = 'No se pudo preparar el recorrido';
                 return;
             }
 
@@ -2716,6 +2634,9 @@
                 } catch (e) { console.warn('Error audio radio:', e); }
             }
 
+            guideReady = true;
+            updateGuide();
+
             // ── CLICK en tag → abrir checklist ──────────────────────
             sdk.on(sdk.Mattertag.Event.CLICK, function (sid) {
                 console.log('🔖 Tag clickeado, sid:', sid);
@@ -2899,10 +2820,7 @@
             copy(text);
         }
 
-        // ── Cerrar Modal de Bienvenida ──────────────────────────────
-        function closeWelcomeModal() {
-            document.getElementById('welcome-modal-overlay').classList.add('welcome-hidden');
-        }
+        guide.showModal();
 
     </script>
 </body>
